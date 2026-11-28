@@ -1,12 +1,15 @@
 package week02;
 
+import week03.MyThirdApp;
 import java.util.Scanner;
 
 public class Saturday {
 
     // main is a method
     public static void main(String[] args) {
-
+        int x = 20;
+        MyThirdApp.triplesNumber(x);
+        
         // ClassName variable = new ClassName();
         // instance of a class
         Scanner reader = new Scanner(System.in); // create an instance of the Scanner class
@@ -22,8 +25,14 @@ public class Saturday {
 
         System.out.println("name is " + name + " and the age is " + n);
 
+        // hard-coded values
+       double value = -25.21; //29
+        
 
 
+       int roundedValue = (int)(value - 0.5);
+
+        
     }
 
     // public static type methodName() {}
