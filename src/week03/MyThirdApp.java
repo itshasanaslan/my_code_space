@@ -6,7 +6,7 @@ public class MyThirdApp {
     public static void main(String[] args) {
        // Scanner is a class that must be instantiated
             // -5 |-5| -> 5  |5| => 5
-            int x = Math.abs(12);
+          int x = Math.abs(12);
             double y = Math.abs(-12.0);
             //System.out.println(x);
             double base = 2;
@@ -24,7 +24,6 @@ public class MyThirdApp {
             int randomValue = (int) (Math.random() * range) + min;
             // 0.999 * 10 = 9
           
-
             System.out.println(randomValue);
     }
 

@@ -13,6 +13,7 @@ public class Saturday {
         // ClassName variable = new ClassName();
         // instance of a class
         Scanner reader = new Scanner(System.in); // create an instance of the Scanner class
+
         System.out.print("Number: ");
         int n  = reader.nextInt();
         // if you read a primitive using scanner \n is leftover in the buffer
@@ -31,7 +32,7 @@ public class Saturday {
 
 
        int roundedValue = (int)(value - 0.5);
-
+  
         
     }
 

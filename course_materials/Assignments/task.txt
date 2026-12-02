@@ -1,0 +1,7 @@
+o A campus supply store requires an automated checkout and loyalty card encoder.
+o	Walk through the required transformations:
+	Locate the space in "FirstName LastName" using indexOf(" ").
+	Extract initials using substring(0, 1) and substring(spaceIndex + 1, spaceIndex + 2).
+	Extract the last 4 digits of a 10-digit phone string using substring(6).
+	Generate a random 3-digit PIN using (int)(Math.random() * 900) + 100.
+	Construct the formatted badge ID: [LastInitial][FirstInitial]-[Last4Phone]-[PIN].

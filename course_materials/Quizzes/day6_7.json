@@ -1,0 +1,267 @@
+{
+  "day_id": "day6-7",
+  "quiz_title": "AP Computer Science A \u2014 Unit 1 Comprehensive Exam",
+  "topic": "Unit 1: Primitive Types, Expressions, Input/Output, Math Class, Reference Variables, and Strings",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Consider the following code segment. What will be printed after it executes?",
+      "code": "System.out.print(\"AP \");\nSystem.out.println(\"Comp\");\nSystem.out.print(\"Sci\");\nSystem.out.println(\" A\");",
+      "options": [
+        "AP Comp\nSci A",
+        "AP \nComp\nSci \nA",
+        "AP CompSci A",
+        "AP \nCompSci A"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "System.out.print displays text without moving the cursor to a new line, whereas System.out.println displays text and immediately advances the cursor to the beginning of the next line. Thus, \"AP \" is followed directly on the same line by \"Comp\", then the cursor advances to line two where \"Sci\" is followed directly by \" A\"."
+    },
+    {
+      "id": 2,
+      "question": "Consider the following code segment. What is the value stored in result?",
+      "code": "int a = 19;\nint b = 4;\nint result = a / b + a % b * 2;",
+      "options": [
+        "10",
+        "14",
+        "15",
+        "7"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "According to operator precedence, division / and modulo % are evaluated from left to right before addition +. First, integer division 19 / 4 truncates to 4. Second, 19 % 4 calculates the remainder, which is 3. Third, multiplication 3 * 2 evaluates to 6. Finally, addition 4 + 6 evaluates to 10."
+    },
+    {
+      "id": 3,
+      "question": "Consider the following code segment. What is the value of val?",
+      "code": "double val = 5 / 2 + 7.0 / 2 + 10 / 4 * 1.5;",
+      "options": [
+        "8.5",
+        "9.0",
+        "9.5",
+        "8.0"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Division operations are evaluated from left to right: 5 / 2 is integer division evaluating to 2; 7.0 / 2 involves a double, evaluating to 3.5; 10 / 4 is integer division evaluating to 2, which is then multiplied by 1.5, resulting in 3.0. Summing the terms from left to right gives: 2 + 3.5 = 5.5, and 5.5 + 3.0 = 8.5."
+    },
+    {
+      "id": 4,
+      "question": "Consider the following code segment. What will be printed?",
+      "code": "int max = Integer.MAX_VALUE;\nint overflow = max + 1;\nSystem.out.println(overflow);",
+      "options": [
+        "-2147483648",
+        "2147483648",
+        "An ArithmeticException is thrown.",
+        "0"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "In Java, an int is stored using 32 bits (4 bytes) in two's complement representation. The maximum representable value is Integer.MAX_VALUE (2^31 - 1, or 2,147,483,647). Adding 1 causes integer overflow, which wraps around to the lowest possible 32-bit signed value: Integer.MIN_VALUE (-2^31, or -2,147,483,648)."
+    },
+    {
+      "id": 5,
+      "question": "Consider the following code segment. What are the values of x and y after the code executes?",
+      "code": "int x = 14;\nint y = 5;\nx += y * 2;\ny *= 3;\nx %= y;",
+      "options": [
+        "x = 9, y = 15",
+        "x = 24, y = 15",
+        "x = 4, y = 15",
+        "x = 9, y = 5"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Trace line by line: x += y * 2 evaluates multiplication first (5 * 2 = 10), so x = 14 + 10 = 24. Next, y *= 3 sets y = 5 * 3 = 15. Finally, x %= y computes 24 % 15, which yields 9. Thus, x = 9 and y = 15."
+    },
+    {
+      "id": 6,
+      "question": "Consider the following code segment. What is printed as a result of executing this code?",
+      "code": "int count = 8;\ncount++;\nint total = count * 2;\ncount--;\nSystem.out.println(count + \" \" + total);",
+      "options": [
+        "8 18",
+        "9 18",
+        "8 16",
+        "9 16"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Initially, count is 8. The statement count++; post-increments count to 9. Then total = count * 2 assigns 9 * 2 = 18 to total. Next, count--; post-decrements count back to 8. Printing count + \" \" + total displays \"8 18\"."
+    },
+    {
+      "id": 7,
+      "question": "Consider the following variable declarations. Which of the following expressions evaluates to 3.5?",
+      "code": "int m = 7;\nint n = 2;",
+      "options": [
+        "(double) m / n",
+        "(double) (m / n)",
+        "(double) m / (double) n * 0.5",
+        "(int) (m / (double) n)"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The cast operator (double) has higher precedence than division /. In (double) m / n, m is first cast to 7.0, and floating-point division 7.0 / 2 produces 3.5. In contrast, (double)(m / n) performs integer division first (7 / 2 = 3) and then casts 3 to 3.0."
+    },
+    {
+      "id": 8,
+      "question": "Which of the following expressions correctly rounds a positive double variable score to the nearest whole integer?",
+      "code": null,
+      "options": [
+        "(int) (score + 0.5)",
+        "(int) score + 0.5",
+        "(int) (score + 1.0)",
+        "(double) ((int) score + 0.5)"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Adding 0.5 to a positive real number before casting to an int rounds to the nearest integer. If the decimal portion is 0.5 or greater, adding 0.5 bumps the number to the next integer before truncation; if less than 0.5, truncation drops the fraction. The parentheses around (score + 0.5) are mandatory so the addition happens before the cast."
+    },
+    {
+      "id": 9,
+      "question": "A student attempts to read an integer age followed by a full line of text containing a student's full name from standard input using the Scanner class. Which code segment will correctly read both values without skipping the name?",
+      "code": null,
+      "options": [
+        "int age = scan.nextInt();\nscan.nextLine();\nString name = scan.nextLine();",
+        "int age = scan.nextInt();\nString name = scan.nextLine();",
+        "int age = scan.nextInt();\nString name = scan.next();",
+        "String name = scan.nextLine();\nint age = scan.nextInt();\nscan.nextLine();"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The nextInt() method reads an integer token but leaves the newline character (\\n) in the input buffer. Calling nextLine() immediately afterward would consume that leftover newline and return an empty string. Inserting a standalone scan.nextLine(); flushes the buffer so the subsequent scan.nextLine() correctly captures the user's full name."
+    },
+    {
+      "id": 10,
+      "question": "Consider the following code segment. Which statement best explains why this code segment will not compile?",
+      "code": "int base = 3;\nint exponent = 4;\nint power = Math.pow(base, exponent);",
+      "options": [
+        "Math.pow returns a double, which cannot be assigned to an int variable without an explicit cast.",
+        "Math.pow requires its arguments to be declared as double variables.",
+        "Math.pow is an instance method and must be invoked using a Math object.",
+        "Math is not automatically imported and requires java.util.Math."
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Math.pow(double base, double exp) always returns a double value. Assigning a double to an int variable causes a compile-time type mismatch error (possible lossy conversion). To fix this, an explicit cast is required: int power = (int) Math.pow(base, exponent);"
+    },
+    {
+      "id": 11,
+      "question": "Which of the following expressions will produce a random integer between 20 and 50, inclusive?",
+      "code": null,
+      "options": [
+        "(int) (Math.random() * 31) + 20",
+        "(int) (Math.random() * 30) + 20",
+        "(int) (Math.random() * 50) + 20",
+        "(int) (Math.random() * 31) + 19"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "To generate an integer in the closed interval [min, max], the scaling factor is range = max - min + 1 = 50 - 20 + 1 = 31. Multiplying Math.random() by 31 generates numbers in [0.0, 31.0), which truncate to integers 0 through 30. Adding min (20) shifts the range to 20 through 50, inclusive."
+    },
+    {
+      "id": 12,
+      "question": "A programmer writes the following statement to simulate rolling a standard six-sided die (values 1 through 6). What value will die always hold?",
+      "code": "int die = (int) Math.random() * 6 + 1;",
+      "options": [
+        "1",
+        "0",
+        "6",
+        "A random integer between 1 and 6, inclusive"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Because casting (int) has higher precedence than multiplication *, the expression evaluates (int) Math.random() first. Since Math.random() returns a double in [0.0, 1.0), casting to int truncates it to 0 every single time. Then 0 * 6 is 0, and 0 + 1 is 1. The variable die will always be 1."
+    },
+    {
+      "id": 13,
+      "question": "Which of the following statements best describes the difference in how primitive variables and reference variables are stored in Java?",
+      "code": null,
+      "options": [
+        "A primitive variable stores the actual binary value in its memory slot, whereas a reference variable stores the memory address of an object.",
+        "A primitive variable stores an object reference, whereas a reference variable stores a numeric constant.",
+        "Primitive variables can be assigned null, whereas reference variables cannot be assigned null.",
+        "Primitive variables are instantiated with the new keyword, whereas reference variables are created without keywords."
+      ],
+      "correct_answer_index": 0,
+      "explanation": "In Java, primitive variables (int, double, boolean) directly store the raw value within their allocated memory slot. Reference variables store an object reference (a memory address or pointer) that refers to where the actual object data resides on the heap."
+    },
+    {
+      "id": 14,
+      "question": "Consider the following statements that create and manipulate Point objects with integer coordinates x and y. What is printed by the final statement?",
+      "code": "Point p1 = new Point(3, 8);\nPoint p2 = p1;\np2.setX(10);\nSystem.out.println(p1.getX() + \" \" + p2.getX());",
+      "options": [
+        "10 10",
+        "3 10",
+        "10 3",
+        "3 8"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The assignment statement Point p2 = p1; copies the reference stored in p1 into p2. Both p1 and p2 now refer to the exact same Point object in memory (aliasing). Modifying the object through p2.setX(10) updates that shared object, so p1.getX() and p2.getX() both return 10."
+    },
+    {
+      "id": 15,
+      "question": "Consider the following code segment. What occurs when this code segment is executed?",
+      "code": "String text = null;\nint len = text.length();\nSystem.out.println(len);",
+      "options": [
+        "A NullPointerException is thrown.",
+        "0 is printed.",
+        "-1 is printed.",
+        "A compile-time syntax error occurs."
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Attempting to invoke an instance method (such as .length()) on a reference variable that holds null causes Java to throw a run-time NullPointerException because there is no object in memory to execute the method."
+    },
+    {
+      "id": 16,
+      "question": "Consider the following code segment. What will be printed after it executes?",
+      "code": "int a = 4;\nint b = 6;\nString s = \"Result: \" + a + b;\nString t = a + b + \" :Result\";\nSystem.out.println(s + \" | \" + t);",
+      "options": [
+        "Result: 46 | 10 :Result",
+        "Result: 10 | 10 :Result",
+        "Result: 46 | 46 :Result",
+        "Result: 10 | 46 :Result"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Evaluation proceeds strictly from left to right. In \"Result: \" + a + b, the string is concatenated with a yielding \"Result: 4\", which is then concatenated with b yielding \"Result: 46\". In a + b + \" :Result\", the two integers are evaluated first with numeric addition (4 + 6 = 10), and the resulting 10 is then concatenated with the string, yielding \"10 :Result\"."
+    },
+    {
+      "id": 17,
+      "question": "Consider the following code segment. What is the value of result?",
+      "code": "String phrase = \"COMPUTER\";\nString result = phrase.substring(1, 4) + phrase.substring(6, 8);",
+      "options": [
+        "OMPER",
+        "OMPUER",
+        "COMER",
+        "OMPR"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "In Java strings, indexing starts at 0: 'C'(0), 'O'(1), 'M'(2), 'P'(3), 'U'(4), 'T'(5), 'E'(6), 'R'(7). The method substring(from, to) extracts characters from index from up to to - 1. Thus, phrase.substring(1, 4) extracts indices 1, 2, 3 (\"OMP\"). phrase.substring(6, 8) extracts indices 6, 7 (\"ER\"). Concatenating them produces \"OMPER\"."
+    },
+    {
+      "id": 18,
+      "question": "Consider the following declaration: String word = \"JAVASCRIPT\";. Which of the following method calls will result in a StringIndexOutOfBoundsException?",
+      "code": null,
+      "options": [
+        "word.substring(10, 11)",
+        "word.substring(10)",
+        "word.substring(0, 1)",
+        "word.substring(9, 10)"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The length of \"JAVASCRIPT\" is 10, with valid character indices 0 through 9. word.substring(10) is valid and returns an empty string \"\". However, word.substring(10, 11) attempts to access an ending index 11 that is strictly greater than the string length (10), throwing a StringIndexOutOfBoundsException."
+    },
+    {
+      "id": 19,
+      "question": "Consider the following code segment. What will be printed?",
+      "code": "String text = \"banana\";\nint first = text.indexOf(\"an\");\nint second = text.indexOf(\"na\");\nint third = text.indexOf(\"z\");\nSystem.out.println(first + \" \" + third);",
+      "options": [
+        "1 -1",
+        "1 0",
+        "2 -1",
+        "0 -1"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The method indexOf(str) returns the index of the first occurrence of str. In \"banana\", the first occurrence of \"an\" begins at index 1. When a substring is not found in the string (such as \"z\"), indexOf returns -1. Thus, first is 1 and third is -1, printing \"1 -1\"."
+    },
+    {
+      "id": 20,
+      "question": "Consider the following code segment. What will be printed after it executes?",
+      "code": "String s1 = new String(\"apple\");\nString s2 = new String(\"apple\");\nboolean b1 = (s1 == s2);\nboolean b2 = s1.equals(s2);\nSystem.out.println(b1 + \" \" + b2);",
+      "options": [
+        "false true",
+        "true true",
+        "false false",
+        "true false"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Because the new operator creates distinct objects on the heap, s1 and s2 store different memory addresses. The == operator compares object references (memory locations), so s1 == s2 evaluates to false. The .equals() method compares the actual character sequences within the objects, so s1.equals(s2) evaluates to true."
+    }
+  ]
+}
