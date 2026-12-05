@@ -1,0 +1,98 @@
+{
+  "day_id": "day7_8",
+  "quiz_title": "AP CS A - Exit Quiz: Selection, Boolean Logic, and De Morgan's Laws",
+  "topic": "Boolean Expressions, Conditionals, Short-Circuit Evaluation, and De Morgan's Laws",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Consider the following code segment. What is printed as a result of executing this code segment?",
+      "code": "int score = 85;\nString result = \"\";\nif (score >= 90)\n{\n    result = \"A\";\n}\nif (score >= 80)\n{\n    result = \"B\";\n}\nif (score >= 70)\n{\n    result = \"C\";\n}\nSystem.out.println(result);",
+      "options": [
+        "B",
+        "C",
+        "BC",
+        "ABC"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "Because all three conditions are written as separate, independent if statements rather than an if-else-if chain, each condition is tested. score >= 90 is false, score >= 80 is true (setting result to \"B\"), and score >= 70 is also true (overwriting result with \"C\"). Thus, \"C\" is printed."
+    },
+    {
+      "id": 2,
+      "question": "Consider the following code segment. What is printed when it executes?",
+      "code": "int x = 5;\nint y = 12;\nif (x > 10)\n    if (y > 10)\n        System.out.println(\"One\");\nelse\n    System.out.println(\"Two\");",
+      "options": [
+        "One",
+        "Two",
+        "OneTwo",
+        "Nothing is printed"
+      ],
+      "correct_answer_index": 3,
+      "explanation": "Without curly braces, an else clause always pairs with the nearest unmatched if statement. Here, the else belongs to the inner if (y > 10), not the outer if (x > 10). Because x > 10 is false, neither the inner if nor its paired else is executed, so nothing is printed."
+    },
+    {
+      "id": 3,
+      "question": "Assume that x and y are properly initialized int variables. Which of the following expressions is equivalent to !(x < 10 && y >= 0)?",
+      "code": null,
+      "options": [
+        "x >= 10 && y < 0",
+        "x > 10 || y <= 0",
+        "x >= 10 || y < 0",
+        "x <= 10 || y > 0"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "By De Morgan's law, !(A && B) is equivalent to !A || !B. Negating (x < 10) gives (x >= 10), flipping && gives ||, and negating (y >= 0) gives (y < 0). Therefore, the equivalent expression is x >= 10 || y < 0."
+    },
+    {
+      "id": 4,
+      "question": "Consider the following code segment. What is the result of executing this code segment?",
+      "code": "int count = 0;\nint sum = 50;\nif (count != 0 && sum / count > 10)\n{\n    System.out.println(\"High\");\n}\nelse\n{\n    System.out.println(\"Low\");\n}",
+      "options": [
+        "High",
+        "Low",
+        "An ArithmeticException is thrown at run time",
+        "A compile-time error occurs"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "Short-circuit evaluation applies to &&. Because count != 0 evaluates to false, Java does not evaluate the right-hand side (sum / count > 10), preventing division by zero. The overall condition is false, so the else branch runs and prints \"Low\"."
+    },
+    {
+      "id": 5,
+      "question": "Assume a, b, and c are properly initialized boolean variables. Which of the following expressions is equivalent to !a && !b || c?",
+      "code": null,
+      "options": [
+        "!(a || b) || c",
+        "!(a && b) || c",
+        "!(a || b || c)",
+        "!(a && b && !c)"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Because && has higher precedence than ||, !a && !b || c is grouped as (!a && !b) || c. By De Morgan's law, !a && !b is equivalent to !(a || b), yielding !(a || b) || c."
+    },
+    {
+      "id": 6,
+      "question": "Consider the following code segment. What is printed when it executes?",
+      "code": "String s1 = new String(\"APCSA\");\nString s2 = new String(\"APCSA\");\nString s3 = s1;\nSystem.out.print((s1 == s2) + \" \");\nSystem.out.print((s1 == s3) + \" \");\nSystem.out.println(s1.equals(s2));",
+      "options": [
+        "true true true",
+        "false true true",
+        "false false true",
+        "true false true"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "s1 and s2 are created with new String(...), so they refer to two distinct objects at different memory addresses (s1 == s2 is false). s3 is assigned to s1, so both point to the exact same object (s1 == s3 is true). Finally, s1.equals(s2) compares character contents, which are identical (true)."
+    },
+    {
+      "id": 7,
+      "question": "A method isValidTemp returns true if an integer temp is between 60 and 80, inclusive, and false otherwise. Which of the following implementations works as intended?",
+      "code": "public static boolean isValidTemp(int temp)\n{\n    /* missing code */\n}",
+      "options": [
+        "return 60 <= temp <= 80;",
+        "return temp >= 60 || temp <= 80;",
+        "return temp >= 60 && temp <= 80;",
+        "return !(temp < 60 && temp > 80);"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "Java does not support chained relational operators like 60 <= temp <= 80. Using || would return true for every integer. The correct range check requires both bounds to hold simultaneously: temp >= 60 && temp <= 80. Note that !(temp < 60 && temp > 80) is always true because no number can be both less than 60 and greater than 80."
+    }
+  ]
+}

@@ -24,7 +24,6 @@ public class App {
         System.out.println(firstName);
         System.out.println(lastName);
 
-
         String nameOne = new String("mete");
         String nameTwo = new String("mete");
 
